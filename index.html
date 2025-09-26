@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kamil jest mój ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <input type="file" id="backgroundInput" accept="image/*">
+    <div class="overlay"></div>
+    <div class="content">
+        <h1>Kamil jest mój ❤️</h1>
+        <div class="explanation">
+            <p>Dlaczego? Bo od pierwszego momentu, gdy go poznałam, poczułam coś wyjątkowego. Kamil potrafi rozśmieszyć mnie w każdej sytuacji i sprawia, że każdy dzień staje się lepszy.</p>
+            <p>Jego obecność daje mi poczucie bezpieczeństwa i radości. Uwielbiam sposób, w jaki słucha, jak się troszczy i jak zawsze potrafi znaleźć coś pozytywnego nawet w trudnych chwilach.</p>
+            <p>Dlatego Kamil jest mój – bo moje serce należy do niego i każdego dnia chcę być blisko niego, dzieląc wspólne chwile i marzenia.</p>
+        </div>
+    </div>
+
+    <script>
+        const input = document.getElementById('backgroundInput');
+        input.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.body.style.backgroundImage = `url('${e.target.result}')`;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
